@@ -1,0 +1,940 @@
+================================================================================
+                    SOLANA DEFI LEARNING ROADMAP
+                   Beginner to Intermediate (3 hrs/day)
+================================================================================
+
+LEARNING PROFILE:
+- Rust knowledge: ✓ Yes
+- Blockchain knowledge: Basic
+- Daily time commitment: 3 hours
+- Learning style: By doing (hands-on with guided hints)
+- Focus: DeFi protocols (realistic implementations)
+- Duration: 8 weeks (~60-70 hours total)
+
+================================================================================
+                        SUGGESTED LEARNING PROJECTS
+================================================================================
+
+PROJECT 1: COUNTER PROGRAM (Phase 1)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Difficulty: Beginner
+Time: 2-3 hours
+Why: Your first "Hello World" Solana program. Teaches Anchor basics without complexity.
+
+Description:
+  A simple counter that stores a number in a PDA and can be incremented/decremented.
+  
+What You'll Learn:
+  ✓ Anchor project structure
+  ✓ How to compile and deploy programs
+  ✓ Account initialization
+  ✓ PDA derivation
+  ✓ Basic instruction handlers
+  ✓ Writing tests in Anchor
+
+Getting Started:
+  1. Follow Anchor quickstart: https://www.anchor-lang.com/docs/intro/installation
+  2. Create new project: `anchor init counter`
+  3. Implement increment/decrement instructions
+  4. Write tests that call your program
+
+Success Criteria:
+  □ Program compiles without errors
+  □ Can deploy to devnet
+  □ Counter can be incremented and decremented
+  □ Tests pass successfully
+
+Resources:
+  - Anchor Quickstart: https://www.anchor-lang.com/docs/intro/installation
+  - Anchor Example Counter: https://github.com/coral-xyz/anchor/tree/master/examples/basic-0
+
+Next Step After Completing:
+  Move to Project 2 (Simple Token Transfer)
+
+---
+
+PROJECT 2: SIMPLE TOKEN TRANSFER (Phase 1)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Difficulty: Beginner-Intermediate
+Time: 3-4 hours
+Why: Learn how tokens work on Solana and master CPI (Cross Program Invocation).
+
+Description:
+  A program that transfers SPL tokens from one account to another using CPI.
+  This is a foundational skill for ALL DeFi protocols.
+  
+What You'll Learn:
+  ✓ SPL Token program interactions
+  ✓ Token Mints and Token Accounts
+  ✓ CPI (Cross Program Invocation)
+  ✓ Authority and ownership checks
+  ✓ Account constraint validation
+
+Getting Started:
+  1. Create new Anchor project: `anchor init token_transfer`
+  2. Initialize a mint and token accounts (in tests)
+  3. Write instruction that calls token program to transfer
+  4. Validate accounts and permissions
+
+Success Criteria:
+  □ Can transfer tokens from one account to another
+  □ Validates sender authorization
+  □ Checks token amounts are correct
+  □ Tests demonstrate successful transfers
+
+Resources:
+  - RareSkills Days 33-34: https://rareskills.io/solana-tutorial
+  - Anchor SPL docs: https://docs.rs/anchor-spl/latest/anchor_spl/
+  - Token program: https://spl.solana.com/token
+
+Next Step After Completing:
+  Move to Project 3 (Simple AMM) - this builds on token transfer knowledge
+
+---
+
+PROJECT 3: SIMPLE 2-TOKEN AMM (Phase 2)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Difficulty: Intermediate
+Time: 12-15 hours
+Why: This is your FIRST realistic DeFi protocol. Core to understanding all AMMs.
+
+Description:
+  A constant-product AMM with two token pools. Users can:
+  - Create a liquidity pool
+  - Add/remove liquidity
+  - Swap between tokens
+  
+  Formula: x * y = k (where x and y are pool reserves)
+
+What You'll Learn:
+  ✓ Pool state management with PDAs
+  ✓ Liquidity provision mechanics
+  ✓ Constant-product formula and swap math
+  ✓ Fee calculations
+  ✓ Complex CPI patterns
+  ✓ Event emissions for indexing
+
+Getting Started:
+  1. Create new project: `anchor init simple_amm`
+  2. Define pool state struct
+  3. Implement InitializePool instruction
+  4. Implement AddLiquidity instruction
+  5. Implement Swap instruction (most complex)
+  6. Implement RemoveLiquidity instruction
+
+Success Criteria:
+  □ Can create a pool with two tokens
+  □ LP providers can add liquidity and receive LP tokens
+  □ Users can swap Token A for Token B
+  □ Swaps follow constant-product formula (x*y=k)
+  □ LP providers can withdraw liquidity
+  □ Math is precise (handle rounding correctly)
+
+Key Implementation Details:
+  - Use PDAs for pool vaults (token accounts)
+  - Track LP token mint for liquidity positions
+  - Formula for swap: amount_out = (dy * x) / (x + dx)
+    where x, y are reserves and dx is input amount
+  - Fee handling: typically 0.3% of input (optional for first version)
+
+Resources:
+  - RareSkills Days 30-35: https://rareskills.io/solana-tutorial
+  - Whirlpools (for reference): https://github.com/orca-so/whirlpools
+  - Constant Product AMMs: https://docs.uniswap.org/protocol/V2/concepts/core-concepts/swaps
+
+Project Hints:
+  Accounts you'll need:
+  - Pool state (PDA): stores reserves, mint info, vault addresses
+  - Token vault A (PDA): holds Token A liquidity
+  - Token vault B (PDA): holds Token B liquidity
+  - LP token mint: tracks liquidity positions
+  - User token accounts: where users send/receive tokens
+  
+  Swap math example:
+  If pool has: 1000 Token A, 2000 Token B
+  User wants to swap 100 Token A for Token B
+  New reserve A: 1000 + 100 = 1100
+  Token B out: (2000 * 100) / 1100 ≈ 181.8 Token B
+
+Next Step After Completing:
+  Congratulations! You understand AMMs. Move to Project 4 (Staking Protocol)
+
+---
+
+PROJECT 4: STAKING PROTOCOL (Phase 3)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Difficulty: Intermediate
+Time: 12-15 hours
+Why: Learn reward distribution and time-based logic. Different DeFi primitive from AMMs.
+
+Description:
+  Users deposit SOL, receive staking tokens (stkSOL). As protocol earns rewards,
+  exchange rate improves - users can withdraw more SOL for same stkSOL amount.
+  
+What You'll Learn:
+  ✓ Reward distribution mechanics
+  ✓ Exchange rate calculations
+  ✓ Time-based logic on Solana
+  ✓ Token minting/burning for protocol mechanics
+  ✓ Proportional accounting across all users
+
+Getting Started:
+  1. Create new project: `anchor init staking_protocol`
+  2. Define pool and user stake structures
+  3. Implement Deposit instruction (mint stkSOL)
+  4. Implement WithdrawRewards instruction
+  5. Implement protocol reward distribution
+
+Success Criteria:
+  □ Users can deposit SOL
+  □ Users receive stkSOL proportional to deposits
+  □ Exchange rate improves as rewards are added
+  □ Users can withdraw SOL + earned rewards
+  □ Reward calculations are accurate
+  □ All users earn proportionally
+
+Key Implementation Details:
+  - stkSOL = SOL deposited / current_exchange_rate
+  - current_exchange_rate = total_SOL_in_vault / total_stkSOL_issued
+  - When rewards added: total_SOL_in_vault increases
+  - This makes all stkSOL worth more SOL when redeemed
+
+Resources:
+  - Marinade Finance: https://github.com/marinade-finance/liquid-staking-program
+  - RareSkills Days 35-45: https://rareskills.io/solana-tutorial
+  - Staking concepts: https://en.wikipedia.org/wiki/Stake_pool
+
+Project Hints:
+  Accounts you'll need:
+  - Pool state (PDA): vault address, total SOL, total stkSOL, authority
+  - SOL vault (PDA): holds staked SOL
+  - stkSOL token mint: the staking token
+  - User info (PDA): tracks individual's stkSOL balance
+  
+  Exchange rate math:
+  If vault has 1000 SOL and 900 stkSOL issued:
+  exchange_rate = 1000 / 900 ≈ 1.11
+  
+  If user deposits 100 SOL:
+  stkSOL_received = 100 / 1.11 ≈ 90 stkSOL
+  
+  Later, if 100 SOL reward added (vault = 1100 SOL):
+  exchange_rate = 1100 / 900 ≈ 1.22
+  User's stkSOL now worth: 90 * 1.22 = 110 SOL!
+
+Next Step After Completing:
+  You understand reward distribution. Move to Project 5 (Lending Protocol)
+
+---
+
+PROJECT 5: LENDING PROTOCOL (Phase 4)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Difficulty: Advanced
+Time: 15-18 hours
+Why: Most complex of the three. Combines pools, interest math, collateral, and risk.
+
+Description:
+  Users can:
+  - LEND tokens and earn interest
+  - BORROW tokens by posting collateral
+  - REPAY borrows with accrued interest
+  - Liquidators can LIQUIDATE underwater positions
+
+What You'll Learn:
+  ✓ Interest accrual mechanics
+  ✓ Collateral ratio validation
+  ✓ Health factor calculations
+  ✓ Liquidation logic
+  ✓ Multiple reserves (different tokens)
+  ✓ Advanced risk management
+
+Getting Started:
+  1. Create new project: `anchor init lending_protocol`
+  2. Define Reserve and Obligation structures
+  3. Implement InitializeReserve instruction
+  4. Implement Deposit instruction (for lenders)
+  5. Implement Borrow instruction (with collateral checks)
+  6. Implement Repay instruction (with interest)
+  7. Implement Liquidate instruction
+
+Success Criteria:
+  □ Lenders can deposit tokens
+  □ Borrowers can borrow if collateral adequate
+  □ Interest accrues over time
+  □ Cannot borrow more than collateral allows (LTV check)
+  □ Repay includes accrued interest
+  □ Liquidators can liquidate underwater positions
+  □ All interest calculations are accurate
+
+Key Implementation Details:
+  - LTV (Loan-to-Value): e.g., 80% means borrow up to 80% of collateral value
+  - Interest accrues per instruction (simplified)
+  - Liquidation threshold: e.g., 85% (more conservative than LTV)
+  - Health = (collateral_value / borrow_value) must be > 1.0
+  - Liquidators get 5-10% bonus on collateral seized
+
+Resources:
+  - SPL Token Lending: https://github.com/solana-labs/solana-program-library/tree/master/token-lending
+  - Drift Protocol: https://github.com/drift-labs/protocol-v2
+  - RareSkills Days 45+: https://rareskills.io/solana-tutorial
+
+Project Hints:
+  Accounts you'll need:
+  - Reserve (PDA): tracks total deposits, total borrows, interest rates per token
+  - Obligation (PDA): tracks individual borrower's debts and collateral
+  - User deposit account (PDA): tracks lender's deposits and interest earned
+  - Deposit vault (PDA): holds lent tokens
+  - Borrow vault (PDA): holds collateral
+  
+  Interest calculation (simplified):
+  borrow_amount_owed = borrow_amount * (1 + interest_rate * time_elapsed)
+  
+  Health factor:
+  health = (collateral_value * liquidation_threshold) / borrow_value
+  If health < 1.0, position is liquidatable
+
+Next Step After Completing:
+  You've built the core DeFi primitives! You're ready for advanced topics.
+
+---
+
+AFTER ALL 5 PROJECTS: WHERE TO GO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You've now implemented:
+✓ Counter (basic Anchor)
+✓ Token transfers (CPI)
+✓ AMM (swaps and liquidity)
+✓ Staking (reward distribution)
+✓ Lending (complex protocol)
+
+You understand:
+✓ Account model
+✓ PDAs and CPIs
+✓ Token mechanics
+✓ Interest and rewards
+✓ Collateral and liquidation
+✓ Complex DeFi logic
+
+NEXT ADVANCED PROJECTS:
+
+1. Concentrated Liquidity AMM (like Uniswap v3 / Whirlpools)
+   - Study: https://github.com/orca-so/whirlpools
+   - Time: 20-30 hours
+   - Why: Capital efficiency, more realistic than constant product
+
+2. Perpetual Futures Protocol
+   - Study: https://github.com/drift-labs/protocol-v2
+   - Time: 30-40 hours
+   - Why: Most complex DeFi primitive, leverage, funding rates
+
+3. Flash Loans
+   - Atomic multi-step transactions
+   - Arbitrage bots and liquidation bots
+   - Time: 10-15 hours
+
+4. Cross-Program Composability
+   - Integrate multiple protocols together
+   - Build aggregators or routers
+   - Time: 15-20 hours
+
+5. Security & Audit Preparation
+   - Common vulnerabilities on Solana
+   - Account confusion bugs
+   - Reentrancy attacks
+   - Time: 10-15 hours
+
+================================================================================
+                            PHASE 1: FOUNDATION
+                              (Week 1-2)
+                          Time: 12-15 hours
+================================================================================
+
+LEARNING OBJECTIVES:
+- Understand Solana's unique account model vs traditional blockchain
+- Master Anchor framework basics
+- Learn Program Derived Addresses (PDAs)
+- Understand SPL Token basics
+- Build first working Anchor program
+
+RESOURCES:
+
+1. Anchor Official Quickstart
+   URL: https://www.anchor-lang.com/docs/intro/installation
+   Time: 2-3 hours
+   What to do: Follow the installation and basic counter program tutorial
+   
+2. RareSkills 60 Days of Solana (Days 1-20)
+   URL: https://rareskills.io/solana-tutorial
+   Time: 10-12 hours (~ 1 hour per day, Days 1-20)
+   What to focus on:
+   - Days 1-5: Solana basics and Rust fundamentals
+   - Days 6-10: Solana clock, account initialization, storage
+   - Days 11-15: PDAs (Program Derived Addresses) - CRITICAL CONCEPT
+   - Days 16-20: Account ownership and authority
+
+KEY CONCEPTS TO UNDERSTAND:
+
+PDA (Program Derived Address):
+  - Deterministic accounts derived from program ID + seeds
+  - No private key, only program can sign for them
+  - Used for data storage, state management, and signing CPIs
+  - CRITICAL: Understand bump seeds (avoid address collision)
+
+SPL Token:
+  - Standard token program on Solana
+  - Tokens live in Token Accounts owned by users
+  - Mint = currency definition
+  - Token Account = user's balance
+  - Authority = who can mint/burn
+
+Anchor Framework:
+  - Rust framework that abstracts native Solana program complexity
+  - #[program] macro for program logic
+  - #[derive(Accounts)] for account validation
+  - IDL (Interface Definition Language) for client generation
+
+PHASE 1 DELIVERABLES:
+
+□ Complete Anchor quickstart counter program
+□ Understand and explain PDAs in your own words
+□ Understand the difference between Mint and Token Accounts
+□ Read through Days 1-20 of RareSkills (can skip optional theory)
+□ Be comfortable with: account model, instruction processing, accounts structure
+
+PROGRESS CHECKPOINT:
+After Phase 1, you should be able to:
+- Create a new Anchor project from scratch
+- Write a basic instruction handler
+- Derive a PDA for data storage
+- Initialize a token account
+
+================================================================================
+                        PHASE 2: AMM DEEP DIVE
+                              (Week 3-4)
+                          Time: 12-15 hours
+================================================================================
+
+LEARNING OBJECTIVES:
+- Understand Automated Market Maker (AMM) mechanics
+- Learn constant-product formula (x*y=k)
+- Understand token swaps and liquidity provision
+- Master CPI (Cross Program Invocation) for token transfers
+- Build a realistic 2-token AMM from scratch
+
+RESOURCES:
+
+1. RareSkills Days 30-35 (AMM Introduction)
+   URL: https://rareskills.io/solana-tutorial (Days 30-35)
+   Time: 3-4 hours
+   What to focus on:
+   - Understanding constant product formula
+   - Liquidity provision mechanics
+   - Swap math and slippage
+
+2. Whirlpools Architecture Overview (Simplified)
+   URL: https://github.com/orca-so/whirlpools
+   URL: https://orca-so.github.io/whirlpools/
+   Time: 4-5 hours
+   What to do:
+   - Read the README and architecture overview (NOT the concentrated liquidity parts yet)
+   - Study pool structure and account layout
+   - Understand how liquidity positions are stored
+   - Look at swap instruction in isolation
+
+3. Anchor SPL Examples
+   URL: https://github.com/coral-xyz/anchor/tree/master/examples
+   Time: 2-3 hours
+   What to focus on:
+   - token-swap example (if exists)
+   - CPI examples for token transfers
+   - Account constraint patterns for tokens
+
+4. RareSkills Days 33-34 (CPI and Token Transfers)
+   URL: https://rareskills.io/solana-tutorial (Days 33-34)
+   Time: 2-3 hours
+   What to focus on:
+   - Cross Program Invocation syntax in Anchor
+   - Calling token program from your program
+   - Signing CPIs with PDAs
+
+KEY CONCEPTS TO UNDERSTAND:
+
+AMM (Automated Market Maker):
+  - Liquidity pools with two tokens
+  - Constant product formula: x * y = k
+  - Users trade against the pool, not against each other
+  - Liquidity providers earn fees from trades
+
+Swap Mechanics:
+  - User sends Token A to pool
+  - Pool returns Token B based on formula
+  - Slippage = difference between expected and actual output
+  - Must handle rounding (favor pool, not user, for fairness)
+
+CPI (Cross Program Invocation):
+  - Your program calls another program (e.g., token program)
+  - Used for token transfers, oracle calls, composability
+  - Must pass all required accounts
+  - PDA-signed CPIs require proper signer derivation
+
+PHASE 2 DELIVERABLES:
+
+□ Complete RareSkills Days 30-35
+□ Understand constant-product formula deeply
+□ Study Whirlpools pool structure and swap logic
+□ BUILD: Simple 2-token AMM with these features:
+  - Initialize a liquidity pool (two SPL tokens)
+  - Deposit/add liquidity to the pool
+  - Swap Token A for Token B (and vice versa)
+  - Calculate output using x*y=k formula
+  - Withdraw liquidity
+  
+□ Your AMM should handle:
+  - Account initialization and validation
+  - CPI calls to token program
+  - PDA for pool state storage
+  - Basic fee calculation (optional: 0.3% fee)
+
+PHASE 2 PROJECT HINTS:
+
+Project Structure:
+  lib.rs
+    ├── instructions/
+    │   ├── initialize_pool.rs
+    │   ├── add_liquidity.rs
+    │   ├── swap.rs
+    │   └── withdraw_liquidity.rs
+    ├── state/
+    │   └── pool.rs
+    └── error.rs
+
+Account Structure for Pool State:
+  - Token A mint
+  - Token B mint
+  - Token A vault (PDA)
+  - Token B vault (PDA)
+  - Liquidity token mint
+  - LP token accounts for position tracking
+
+PROGRESS CHECKPOINT:
+After Phase 2, you should:
+- Understand AMM mechanics from first principles
+- Be comfortable with CPI for token transfers
+- Have a working AMM that can swap tokens
+- Understand slippage and fee mechanics
+
+================================================================================
+                       PHASE 3: STAKING PROTOCOL
+                              (Week 5-6)
+                          Time: 12-15 hours
+================================================================================
+
+LEARNING OBJECTIVES:
+- Understand liquid staking mechanics
+- Learn reward distribution logic
+- Master time-based program logic on Solana
+- Understand stake delegation concepts
+- Build a functional staking pool
+
+RESOURCES:
+
+1. Marinade Finance Staking Program
+   URL: https://github.com/marinade-finance/liquid-staking-program
+   URL: https://docs.marinade.finance
+   Time: 5-6 hours
+   What to focus on:
+   - Overall staking mechanics (deposit SOL, get mSOL)
+   - Reward distribution to stakers
+   - Stake account delegation
+   - Rebalancing logic (optional for learning)
+
+2. RareSkills Days 35-45
+   URL: https://rareskills.io/solana-tutorial (Days 35-45)
+   Time: 5-6 hours
+   What to focus on:
+   - Token minting and burning
+   - Time-based logic on Solana
+   - Epoch and clock concepts
+   - SPL Token extensions (Token-2022)
+
+3. Anchor Examples - Staking Pattern
+   URL: https://github.com/coral-xyz/anchor/tree/master/examples
+   Time: 2-3 hours
+   What to focus on:
+   - Account constraint examples
+   - Time-based conditions
+   - Reward calculation patterns
+
+KEY CONCEPTS TO UNDERSTAND:
+
+Liquid Staking:
+  - User deposits SOL, receives mSOL (liquid staking token)
+  - mSOL can be traded, used in DeFi while earning staking rewards
+  - Exchange rate between SOL and mSOL changes as rewards accumulate
+  - More capital efficient than traditional staking
+
+Reward Distribution:
+  - Rewards accumulate per epoch (432k slots on Solana)
+  - Rewards distributed proportionally to all stakers
+  - Exchange rate update mechanism (fewer mSOL redeemed for more SOL over time)
+
+Staking Mechanics:
+  - Solana validators earn rewards
+  - Staking pools accumulate these rewards
+  - Pool must claim rewards periodically
+  - Distribute rewards to liquidity providers
+
+Token Minting/Burning:
+  - Mint authority controls token creation
+  - When users deposit: mint new mSOL
+  - When users withdraw: burn mSOL
+  - Exchange rate determines how much SOL they get back
+
+PHASE 3 DELIVERABLES:
+
+□ Study Marinade Finance architecture
+□ Understand reward distribution mechanisms
+□ Read RareSkills Days 35-45
+□ BUILD: Simple staking protocol with:
+  - Accept SOL deposits
+  - Mint staking tokens (stkSOL) to users
+  - Track total staked amount
+  - Distribute rewards proportionally
+  - Allow withdrawal of SOL with earned rewards
+  
+□ Your staking protocol should:
+  - Have a PDA vault holding staked SOL
+  - Track user stake amounts
+  - Calculate and distribute rewards
+  - Handle partial withdrawals
+  - Update exchange rate as rewards accumulate
+
+PHASE 3 PROJECT HINTS:
+
+Project Structure:
+  lib.rs
+    ├── instructions/
+    │   ├── initialize_pool.rs
+    │   ├── deposit.rs
+    │   ├── withdraw.rs
+    │   └── distribute_rewards.rs
+    ├── state/
+    │   ├── pool.rs
+    │   └── user_stake.rs
+    └── error.rs
+
+Key Account: Stake Info PDA
+  - Authority (pool admin)
+  - Staking token mint
+  - SOL vault (PDA)
+  - Total staked SOL
+  - Total staking tokens issued
+  - Last reward distribution timestamp
+
+Exchange Rate Calculation:
+  - When user deposits: mSOL_minted = SOL_amount / exchange_rate
+  - Exchange rate = total_SOL_in_vault / total_staking_tokens_issued
+  - Rewards increase SOL in vault, increasing exchange rate
+
+PROGRESS CHECKPOINT:
+After Phase 3, you should:
+- Understand liquid staking mechanics deeply
+- Be comfortable with reward distribution logic
+- Have a working staking pool
+- Understand token minting/burning for protocol mechanics
+
+================================================================================
+                      PHASE 4: LENDING PROTOCOL
+                              (Week 7-8)
+                          Time: 15-18 hours
+================================================================================
+
+LEARNING OBJECTIVES:
+- Understand over-collateralized lending mechanics
+- Learn oracle integration for price feeds
+- Master risk management concepts
+- Understand liquidation mechanisms
+- Build a functional lending pool
+
+RESOURCES:
+
+1. SPL Token Lending Program (Reference)
+   URL: https://github.com/solana-labs/solana-program-library
+   URL: https://github.com/solana-labs/solana-program-library/tree/master/token-lending
+   Time: 6-7 hours
+   What to focus on:
+   - Collateral and obligation structures
+   - Interest rate calculations
+   - Liquidation logic
+   - Account layout and state management
+
+2. Drift Protocol V2 (Advanced Reference)
+   URL: https://github.com/drift-labs/protocol-v2
+   URL: https://drift-labs.github.io/v2-teacher/
+   Time: 5-6 hours
+   What to focus on:
+   - Risk management concepts
+   - Liquidation mechanics
+   - Oracle usage patterns
+   - Account indexing for efficiency
+
+3. RareSkills Days 45+ (Optional Advanced Topics)
+   URL: https://rareskills.io/solana-tutorial
+   Time: 2-3 hours
+   What to focus on:
+   - Instruction introspection
+   - Security patterns
+   - Account compression (if time allows)
+
+4. Solana Official Docs - Oracle Integration
+   URL: https://docs.solana.com
+   Time: 2-3 hours
+   What to focus on:
+   - Using Switchboard or Pyth oracles
+   - Reading oracle price feeds
+   - Handling oracle delays and staleness
+
+KEY CONCEPTS TO UNDERSTAND:
+
+Lending Protocol:
+  - Lenders deposit tokens, earn interest
+  - Borrowers deposit collateral, borrow tokens against it
+  - Collateral must be > borrow amount (overcollateralized)
+  - Interest accrues over time
+
+Collateral Ratios:
+  - LTV (Loan-to-Value): max borrow = collateral * LTV
+  - Liquidation threshold: when position becomes underwater
+  - Example: $100 collateral at 80% LTV = $80 max borrow
+
+Interest Calculation:
+  - Accrues continuously or per block
+  - Supply APY: what lenders earn
+  - Borrow APY: what borrowers pay
+  - Spread = borrow APY - supply APY (protocol revenue)
+
+Liquidation:
+  - When collateral value drops or borrow value rises
+  - Liquidator pays back borrower's debt
+  - Liquidator receives collateral at discount (liquidation bonus)
+  - Keeps protocol solvent
+
+Oracle Integration:
+  - Price feeds from Pyth or Switchboard
+  - Used to determine collateral and borrow values
+  - Must handle stale prices
+  - Slippage from oracle price → real market price
+
+PHASE 4 DELIVERABLES:
+
+□ Study SPL Token Lending program structure
+□ Read Drift Protocol V2 risk management section
+□ Understand oracle integration patterns
+□ BUILD: Simple lending protocol with:
+  - Accept token deposits from lenders
+  - Track lending positions and interest earned
+  - Accept collateral deposits from borrowers
+  - Allow borrowing up to collateral ratio limit
+  - Accrue interest over time
+  - Allow repayment of borrows + interest
+  - Simple liquidation logic for underwater positions
+  
+□ Your lending protocol should:
+  - Have separate reserves for each token
+  - Track supply and borrow amounts
+  - Calculate interest accrual
+  - Validate collateral ratio on borrows
+  - Prevent borrowing beyond limits
+  - Allow liquidators to liquidate underwater accounts
+
+PHASE 4 PROJECT HINTS:
+
+Project Structure:
+  lib.rs
+    ├── instructions/
+    │   ├── initialize_reserve.rs
+    │   ├── deposit.rs (for lending)
+    │   ├── borrow.rs
+    │   ├── repay.rs
+    │   ├── withdraw.rs (for lending)
+    │   └── liquidate.rs
+    ├── state/
+    │   ├── reserve.rs
+    │   ├── obligation.rs (borrower's debt position)
+    │   └── deposit_account.rs
+    └── error.rs
+
+Key Accounts:
+  - Reserve: tracks total deposits and borrows per token
+  - Obligation: tracks individual borrower's debts and collateral
+  - User deposit account: tracks lender's deposits
+  - Oracle account: price feed from Pyth/Switchboard
+
+Interest Calculation:
+  - Accrue per instruction (simpler than per-block)
+  - Track cumulative borrow interest index
+  - Borrow amount * latest_interest_index = amount owed
+  - Supply interest from protocol fees
+
+Liquidation Logic:
+  - Check if obligation health < 1.0
+  - Health = (collateral_value / borrow_value) * (liquidation_threshold / LTV)
+  - Liquidator can repay some debt
+  - Liquidator receives collateral at 5-10% discount
+
+PROGRESS CHECKPOINT:
+After Phase 4, you should:
+- Understand lending mechanics from first principles
+- Be comfortable with interest calculations
+- Understand liquidation and risk management
+- Have a working lending protocol
+- Be ready to build more complex DeFi protocols
+
+================================================================================
+                        AFTER PHASE 4: NEXT STEPS
+================================================================================
+
+Congratulations! You've built:
+✓ An AMM (token swaps)
+✓ A Staking protocol (reward distribution)
+✓ A Lending protocol (overcollateralized borrowing)
+
+You now understand the core DeFi primitives on Solana.
+
+OPTIONAL ADVANCED TOPICS:
+
+1. Concentrated Liquidity (Uniswap v3 style)
+   - Study Whirlpools in detail
+   - Tick-based liquidity ranges
+   - More capital efficiency
+
+2. Perpetual Futures
+   - Deep dive Drift Protocol
+   - Leverage, liquidation, funding rates
+
+3. Flash Loans
+   - Atomic multi-step transactions
+   - Arbitrage and liquidation patterns
+
+4. Governance
+   - Token-based voting
+   - Treasury management
+   - Proposal system
+
+5. Security & Audits
+   - Common Solana vulnerabilities
+   - Account confusion, reentrancy, etc.
+   - Audit preparation
+
+================================================================================
+                       GENERAL LEARNING TIPS
+================================================================================
+
+1. READ THE DOCS FIRST
+   - Anchor framework docs are excellent
+   - Solana official docs cover fundamentals
+   - RareSkills 60 Days is a goldmine
+
+2. STUDY PRODUCTION CODE
+   - Whirlpools, Marinade, and Drift are all open-source
+   - Real code is the best teacher
+   - Pay attention to error handling and validation
+
+3. BUILD AND TEST CONSTANTLY
+   - Don't just read; code along
+   - Test your programs with Anchor tests
+   - Break things and fix them
+
+4. UNDERSTAND THE WHY
+   - Don't memorize patterns
+   - Understand WHY PDAs exist, WHY CPIs are needed, etc.
+   - This helps you design better programs
+
+5. ASK FOR HELP
+   - Solana Discord community is very helpful
+   - Stack Exchange has good Q&A
+   - RareSkills has a community forum
+
+6. SECURE YOUR CODE
+   - Always validate inputs
+   - Check account ownership and permissions
+   - Understand common vulnerabilities early
+
+================================================================================
+                          PROGRESS TRACKER
+================================================================================
+
+PHASE 1: FOUNDATION
+□ Install Anchor and Solana CLI
+□ Complete Anchor quickstart
+□ Read RareSkills Days 1-20
+□ Build and deploy a simple counter program
+□ Understand PDAs and bump seeds
+
+PHASE 2: AMM
+□ Read RareSkills Days 30-35
+□ Study Whirlpools architecture overview
+□ Implement constant-product AMM
+  □ Initialize pool with two tokens
+  □ Add liquidity functionality
+  □ Swap functionality (both directions)
+  □ Withdraw liquidity functionality
+□ Test all AMM functions thoroughly
+
+PHASE 3: STAKING
+□ Read RareSkills Days 35-45
+□ Study Marinade Finance codebase
+□ Implement staking protocol
+  □ Deposit SOL, get staking tokens
+  □ Track stake amounts per user
+  □ Distribute rewards (protocol funded)
+  □ Withdraw with earned rewards
+  □ Update exchange rate
+□ Test reward calculations thoroughly
+
+PHASE 4: LENDING
+□ Study SPL Token Lending program
+□ Review Drift Protocol risk management
+□ Implement lending protocol
+  □ Initialize reserves for tokens
+  □ Deposit function (lenders)
+  □ Borrow function with collateral check
+  □ Repay function with interest
+  □ Liquidation functionality
+□ Test interest calculations and liquidations
+
+================================================================================
+                           RESOURCE LINKS
+================================================================================
+
+OFFICIAL DOCUMENTATION:
+- Anchor: https://www.anchor-lang.com
+- Solana: https://solana.com/developers
+- RareSkills 60 Days: https://rareskills.io/solana-tutorial
+- Blueshift: https://learn.blueshift.gg
+
+PRODUCTION PROTOCOLS (STUDY):
+- Whirlpools (AMM): https://github.com/orca-so/whirlpools
+- Marinade (Staking): https://github.com/marinade-finance/liquid-staking-program
+- Drift (Perpetuals): https://github.com/drift-labs/protocol-v2
+- SPL Token Lending: https://github.com/solana-labs/solana-program-library
+
+COMMUNITY:
+- Solana Discord: https://discord.gg/solana
+- Anchor Discord: https://discord.gg/anchor
+- Stack Exchange: https://solana.stackexchange.com/
+
+================================================================================
+                             END OF ROADMAP
+================================================================================
+
+Good luck with your Solana DeFi journey! 
+
+Key mindset: Learn by building. Don't just read theory - code it up, break it, fix it.
+You'll understand 10x more by writing buggy code and fixing it than by reading perfect examples.
+
+Questions? Check the resource links above. The Solana community is very helpful.
+
+Last updated: January 2026
+Total estimated time: 60-70 hours over 8 weeks
